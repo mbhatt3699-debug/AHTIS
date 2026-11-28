@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AHTIS - Zerodha login</title>
+<style>body{font:16px system-ui;background:#101826;color:#e8eef7;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}a{color:#8dc8ff}</style>
+</head>
+<body>
+<div id="msg">Connecting to AHTIS on your computer...</div>
+<script>
+// Forwards Zerodha's login result to AHTIS running on THIS computer.
+// Nothing is stored or sent anywhere else. Change PORT if AHTIS_PORT is not 8080.
+var PORT = 8080;
+var q = new URLSearchParams(location.search);
+if (q.get('request_token')) {
+  location.replace('http://127.0.0.1:' + PORT + '/' + location.search);
+} else {
+  document.getElementById('msg').innerHTML =
+    'No login token received from Zerodha.<br><br>' +
+    '<a href="http://127.0.0.1:' + PORT + '/">Open AHTIS dashboard</a> and click "Login with Zerodha".';
+}
+</script>
+</body>
+</html>
